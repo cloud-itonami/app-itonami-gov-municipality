@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    active: {
+      displayName: 'Active';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,12 +53,6 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     jurisdictionCode: {
       displayName: 'JurisdictionCode';
       multiplicity: false;
@@ -59,16 +65,34 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'string';
     };
-    regulatoryTier: {
-      displayName: 'RegulatoryTier';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    rpcEndpoint: {
-      displayName: 'RpcEndpoint';
+    population: {
+      displayName: 'Population';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    regulatoryAuthority: {
+      displayName: 'RegulatoryAuthority';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +110,13 @@ export namespace registerJurisdiction {
   };
 
   /**
-   * Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing.
+   * Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata.
    */
   export interface Params {
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +127,19 @@ export namespace registerJurisdiction {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
     readonly jurisdictionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly regulatoryTier?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rpcEndpoint: ActionParam.PrimitiveType<'string'>;
+    readonly population: ActionParam.PrimitiveType<'integer'>;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly regulatoryAuthority?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace registerJurisdiction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing.
+     * Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerJurisdiction.Params,
@@ -132,29 +164,33 @@ export namespace registerJurisdiction {
 }
 
 /**
- * Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing.
+ * Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionName
- * @param {ActionParam.PrimitiveType<"integer">} [regulatoryTier]
- * @param {ActionParam.PrimitiveType<"string">} rpcEndpoint
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} population
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [regulatoryAuthority]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerJurisdiction extends ActionDefinition<registerJurisdiction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerJurisdiction';
-    description: 'Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing.';
+    description: 'Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata.';
     displayName: 'Register Jurisdiction';
     modifiedEntities: {
       JurisdictionMetadata: {

@@ -17,16 +17,20 @@ import type {
 
 export namespace JurisdictionMetadata {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'jurisdictionCode'
     | 'jurisdictionName'
-    | 'regulatoryTier'
-    | 'rpcEndpoint'
+    | 'ontologyVerificationState'
+    | 'population'
+    | 'registrationTimestamp'
+    | 'regulatoryAuthority'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +39,18 @@ export namespace JurisdictionMetadata {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +84,6 @@ export namespace JurisdictionMetadata {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'JurisdictionCode'
      */
     readonly jurisdictionCode: $PropType['string'] | undefined;
@@ -86,15 +96,33 @@ export namespace JurisdictionMetadata {
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regulatoryTier: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RpcEndpoint'
+     *   display name: 'Population'
      */
-    readonly rpcEndpoint: $PropType['string'] | undefined;
+    readonly population: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegulatoryAuthority'
+     */
+    readonly regulatoryAuthority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface JurisdictionMetadata extends $ObjectTypeDefinition {
     strictProps: JurisdictionMetadata.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JurisdictionMetadata';
-    description: 'Reference data describing a municipal jurisdiction including its regulatory requirements and RPC endpoints.';
+    description: 'Registry entry for a municipal or county jurisdiction with regulatory authority.';
     displayName: 'Jurisdiction Metadata';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface JurisdictionMetadata extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       permitApplications: $ObjectMetadata.Link<PermitApplication, true>;
@@ -158,6 +186,18 @@ export interface JurisdictionMetadata extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +231,6 @@ export interface JurisdictionMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'JurisdictionCode'
        */
       jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +243,33 @@ export interface JurisdictionMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryTier'
+       *   display name: 'OntologyVerificationState'
        */
-      regulatoryTier: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RpcEndpoint'
+       *   display name: 'Population'
        */
-      rpcEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      population: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegulatoryAuthority'
+       */
+      regulatoryAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

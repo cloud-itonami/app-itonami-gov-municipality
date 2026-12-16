@@ -18,38 +18,41 @@ import type {
 
 export namespace InspectionSchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentPhase'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'inspectorAssigned'
-    | 'isPhaseComplete'
-    | 'permitApplicationId'
+    | 'notes'
+    | 'ontologyVerificationState'
+    | 'passed'
+    | 'phaseName'
+    | 'repositoryAnchorId'
     | 'scheduledDate'
     | 'scheduleId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constructionPhases: ConstructionPhase.ObjectSet;
-    readonly permitApplication: $SingleLinkAccessor<PermitApplication>;
+    readonly coveredPhases: ConstructionPhase.ObjectSet;
+    readonly parentPermitApplication: $SingleLinkAccessor<PermitApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPhase'
+     *   display name: 'CreatedAt'
      */
-    readonly currentPhase: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +86,33 @@ export namespace InspectionSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsPhaseComplete'
+     *   display name: 'Notes'
      */
-    readonly isPhaseComplete: $PropType['boolean'] | undefined;
+    readonly notes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitApplicationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly permitApplicationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Passed'
+     */
+    readonly passed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PhaseName'
+     */
+    readonly phaseName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
     strictProps: InspectionSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InspectionSchedule';
-    description: 'A scheduled sequence of construction phase inspections tied to an approved permit application.';
+    description: 'A scheduled sequence of construction phase inspections tied to a permit application.';
     displayName: 'Inspection Schedule';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constructionPhases: $ObjectMetadata.Link<ConstructionPhase, true>;
-      permitApplication: $ObjectMetadata.Link<PermitApplication, false>;
+      coveredPhases: $ObjectMetadata.Link<ConstructionPhase, true>;
+      parentPermitApplication: $ObjectMetadata.Link<PermitApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +192,15 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPhase'
+       *   display name: 'CreatedAt'
        */
-      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +234,33 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPhaseComplete'
+       *   display name: 'Notes'
        */
-      isPhaseComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitApplicationId'
+       *   display name: 'OntologyVerificationState'
        */
-      permitApplicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Passed'
+       */
+      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PhaseName'
+       */
+      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

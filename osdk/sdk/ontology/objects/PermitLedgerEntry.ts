@@ -17,30 +17,38 @@ import type {
 
 export namespace PermitLedgerEntry {
   export type PropertyKeys =
-    | 'actorNode'
+    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entrySequence'
     | 'eventTimestamp'
     | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerSequence'
-    | 'payloadHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly permitApplication: $SingleLinkAccessor<PermitApplication>;
+    readonly parentPermitApplication: $SingleLinkAccessor<PermitApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorNode'
+     *   display name: 'ActorId'
      */
-    readonly actorNode: $PropType['string'] | undefined;
+    readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +67,12 @@ export namespace PermitLedgerEntry {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntrySequence'
+     */
+    readonly entrySequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +100,15 @@ export namespace PermitLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerSequence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerSequence: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface PermitLedgerEntry extends $ObjectTypeDefinition {
     strictProps: PermitLedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PermitLedgerEntry';
-    description: 'An immutable ledger entry recording a state transition or event in the permitting lifecycle.';
+    description: 'An immutable append-only ledger entry recording a regulatory event or decision.';
     displayName: 'Permit Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface PermitLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      permitApplication: $ObjectMetadata.Link<PermitApplication, false>;
+      parentPermitApplication: $ObjectMetadata.Link<PermitApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface PermitLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorNode'
+       *   display name: 'ActorId'
        */
-      actorNode: $PropertyDef<'string', 'nullable', 'single'>;
+      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +202,12 @@ export interface PermitLedgerEntry extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntrySequence'
+       */
+      entrySequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +235,15 @@ export interface PermitLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerSequence'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

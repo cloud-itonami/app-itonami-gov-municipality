@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-gov-municipality
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.govmunicipalitypermitting.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-gov-municipality")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5337)
+    (:md/sha256 "d9164ac24ada1197197c18ea484106e7ddad355bbb49a2f3aecbe03fea75a5c9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2757)
+    (:md/sha256 "0ddb883ac03263469b8bd85d210682a8be94f00e40b30f3bb8a8effa7eccb35a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "cells/permit_submission/README.md")
+    (:md/role :readme)
+    (:md/bytes 533)
+    (:md/sha256 "83ec1c411a6f17f2ef6a727bf2c65e457ab85ddb70c95a9b1dab30a1663781d3"))
+
+)

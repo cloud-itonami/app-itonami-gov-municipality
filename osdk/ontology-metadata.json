@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-ledger-entry": {
       "apiName": "append-ledger-entry",
-      "description": "Appends an immutable event entry to the permit ledger for audit trail and state machine verification.",
+      "description": "Appends an immutable regulatory event entry to the permit ledger for audit trail purposes.",
       "displayName": "Append Ledger Entry",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "actorNode": {
+        "actorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorNode",
+          "displayName": "ActorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -44,6 +53,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entrySequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EntrySequence",
           "required": true,
           "typeClasses": []
         },
@@ -127,21 +145,21 @@
             }
           }
         },
-        "ledgerSequence": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LedgerSequence",
-          "required": true,
-          "typeClasses": []
-        },
-        "payloadHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "execute-final-sign-off": {
       "apiName": "execute-final-sign-off",
-      "description": "Records the witness-signed municipal authority approval and issues the certificate of completion.",
+      "description": "Executes the witness-signed final sign-off certifying project completion after all inspections pass.",
       "displayName": "Execute Final Sign-Off",
       "operations": [
         {
@@ -178,13 +196,22 @@
         }
       ],
       "parameters": {
-        "authoritySignature": {
+        "allPhasesVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllPhasesVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuthoritySignature",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "certificateNumber": {
@@ -285,22 +312,22 @@
             }
           }
         },
-        "isWitnessSigned": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsWitnessSigned",
-          "required": false,
-          "typeClasses": []
-        },
-        "permitApplicationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PermitApplicationId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signOffId": {
@@ -318,7 +345,16 @@
           },
           "description": "",
           "displayName": "SignOffTimestamp",
-          "required": false,
+          "required": true,
+          "typeClasses": []
+        },
+        "signatoryName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatoryName",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +381,7 @@
     },
     "register-jurisdiction": {
       "apiName": "register-jurisdiction",
-      "description": "Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing.",
+      "description": "Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata.",
       "displayName": "Register Jurisdiction",
       "operations": [
         {
@@ -354,6 +390,24 @@
         }
       ],
       "parameters": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,15 +497,6 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "jurisdictionCode": {
           "dataType": {
             "type": "string"
@@ -470,22 +515,49 @@
           "required": true,
           "typeClasses": []
         },
-        "regulatoryTier": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegulatoryTier",
-          "required": false,
-          "typeClasses": []
-        },
-        "rpcEndpoint": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RpcEndpoint",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "population": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Population",
           "required": true,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "regulatoryAuthority": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegulatoryAuthority",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +584,7 @@
     },
     "schedule-inspection": {
       "apiName": "schedule-inspection",
-      "description": "Creates or updates an inspection schedule entry for a construction phase within an approved permit application.",
+      "description": "Creates an inspection schedule entry for a construction phase linked to an existing permit application.",
       "displayName": "Schedule Inspection",
       "operations": [
         {
@@ -521,21 +593,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentPhase",
           "required": true,
           "typeClasses": []
         },
@@ -628,22 +700,49 @@
           "required": false,
           "typeClasses": []
         },
-        "isPhaseComplete": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPhaseComplete",
-          "required": false,
-          "typeClasses": []
-        },
-        "permitApplicationId": {
+        "notes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PermitApplicationId",
+          "displayName": "Notes",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Passed",
+          "required": false,
+          "typeClasses": []
+        },
+        "phaseName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhaseName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "scheduleId": {
@@ -661,7 +760,7 @@
           },
           "description": "",
           "displayName": "ScheduledDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +787,7 @@
     },
     "submit-permit-application": {
       "apiName": "submit-permit-application",
-      "description": "Creates a new permit application record and submits it to the jurisdiction building department via RPC.",
+      "description": "Creates a new building permit application record and submits it to the governing jurisdiction's building department.",
       "displayName": "Submit Permit Application",
       "operations": [
         {
@@ -713,6 +812,15 @@
           "description": "",
           "displayName": "BuildingType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -822,6 +930,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "siteLocation": {
           "dataType": {
             "type": "string"
@@ -865,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-gov-municipality under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConstructionPhase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1102,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "inspectionSchedule",
+          "apiName": "inspectingSchedule",
           "cardinality": "ONE",
-          "displayName": "inspectionSchedule",
+          "displayName": "inspectingSchedule",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InspectionSchedule.covers-construction-phase.ConstructionPhase",
+          "linkTypeRid": "ri.InspectionSchedule.inspection-schedule-covers-construction-phase.ConstructionPhase",
           "objectTypeApiName": "InspectionSchedule",
           "status": "ACTIVE"
         }
@@ -997,7 +1115,7 @@
         "aliases": [],
         "apiName": "ConstructionPhase",
         "datasources": [],
-        "description": "A discrete phase of construction work requiring inspection and sign-off within the permitting workflow.",
+        "description": "A discrete phase of construction work requiring inspection and sign-off.",
         "displayName": "Construction Phase",
         "icon": {
           "color": "#2D72D2",
@@ -1007,12 +1125,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedInspections": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CompletedInspections",
-            "rid": "ri.ConstructionPhase.completedInspections",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstructionPhase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletionDate",
+            "rid": "ri.ConstructionPhase.completionDate",
             "status": {
               "type": "active"
             },
@@ -1079,24 +1209,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseCode",
-            "rid": "ri.ConstructionPhase.phaseCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstructionPhase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseDescription": {
+          "phaseLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseDescription",
-            "rid": "ri.ConstructionPhase.phaseDescription",
+            "displayName": "PhaseLabel",
+            "rid": "ri.ConstructionPhase.phaseLabel",
             "status": {
               "type": "active"
             },
@@ -1115,12 +1245,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredInspections": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequiredInspections",
-            "rid": "ri.ConstructionPhase.requiredInspections",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstructionPhase.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1150,6 +1280,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.ConstructionPhase.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ConstructionPhase",
@@ -1161,7 +1303,7 @@
     "FinalSignOffRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1170,11 +1312,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "permitApplication",
+          "apiName": "parentPermitApplication",
           "cardinality": "ONE",
-          "displayName": "permitApplication",
+          "displayName": "parentPermitApplication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PermitApplication.results-in-sign-off.FinalSignOffRecord",
+          "linkTypeRid": "ri.PermitApplication.permit-application-concludes-with-sign-off.FinalSignOffRecord",
           "objectTypeApiName": "PermitApplication",
           "status": "ACTIVE"
         }
@@ -1183,7 +1325,7 @@
         "aliases": [],
         "apiName": "FinalSignOffRecord",
         "datasources": [],
-        "description": "The witness-signed municipal authority record certifying completion of all inspections and final permit approval.",
+        "description": "The witness-signed municipal authority record certifying project completion.",
         "displayName": "Final Sign-Off Record",
         "icon": {
           "color": "#2D72D2",
@@ -1193,12 +1335,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "authoritySignature": {
+          "allPhasesVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllPhasesVerified",
+            "rid": "ri.FinalSignOffRecord.allPhasesVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuthoritySignature",
-            "rid": "ri.FinalSignOffRecord.authoritySignature",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FinalSignOffRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1277,24 +1431,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWitnessSigned": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsWitnessSigned",
-            "rid": "ri.FinalSignOffRecord.isWitnessSigned",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FinalSignOffRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "permitApplicationId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PermitApplicationId",
-            "rid": "ri.FinalSignOffRecord.permitApplicationId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FinalSignOffRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1319,6 +1473,18 @@
             },
             "displayName": "SignOffTimestamp",
             "rid": "ri.FinalSignOffRecord.signOffTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatoryName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignatoryName",
+            "rid": "ri.FinalSignOffRecord.signatoryName",
             "status": {
               "type": "active"
             },
@@ -1359,7 +1525,7 @@
     "InspectionSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1368,19 +1534,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "permitApplication",
+          "apiName": "parentPermitApplication",
           "cardinality": "ONE",
-          "displayName": "permitApplication",
+          "displayName": "parentPermitApplication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PermitApplication.has-inspection-schedule.InspectionSchedule",
+          "linkTypeRid": "ri.PermitApplication.permit-application-has-inspection-schedule.InspectionSchedule",
           "objectTypeApiName": "PermitApplication",
           "status": "ACTIVE"
         },
         {
-          "apiName": "constructionPhases",
+          "apiName": "coveredPhases",
           "cardinality": "MANY",
-          "displayName": "constructionPhases",
-          "linkTypeRid": "ri.InspectionSchedule.covers-construction-phase.ConstructionPhase",
+          "displayName": "coveredPhases",
+          "linkTypeRid": "ri.InspectionSchedule.inspection-schedule-covers-construction-phase.ConstructionPhase",
           "objectTypeApiName": "ConstructionPhase",
           "status": "ACTIVE"
         }
@@ -1389,7 +1555,7 @@
         "aliases": [],
         "apiName": "InspectionSchedule",
         "datasources": [],
-        "description": "A scheduled sequence of construction phase inspections tied to an approved permit application.",
+        "description": "A scheduled sequence of construction phase inspections tied to a permit application.",
         "displayName": "Inspection Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1399,24 +1565,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.InspectionSchedule.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InspectionSchedule.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentPhase": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CurrentPhase",
-            "rid": "ri.InspectionSchedule.currentPhase",
+            "displayName": "CreatedAt",
+            "rid": "ri.InspectionSchedule.createdAt",
             "status": {
               "type": "active"
             },
@@ -1483,24 +1649,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPhaseComplete": {
+          "notes": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPhaseComplete",
-            "rid": "ri.InspectionSchedule.isPhaseComplete",
+            "displayName": "Notes",
+            "rid": "ri.InspectionSchedule.notes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "permitApplicationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PermitApplicationId",
-            "rid": "ri.InspectionSchedule.permitApplicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InspectionSchedule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Passed",
+            "rid": "ri.InspectionSchedule.passed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phaseName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhaseName",
+            "rid": "ri.InspectionSchedule.phaseName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InspectionSchedule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1565,7 +1767,7 @@
     "JurisdictionMetadata": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1577,7 +1779,7 @@
           "apiName": "permitApplications",
           "cardinality": "MANY",
           "displayName": "permitApplications",
-          "linkTypeRid": "ri.JurisdictionMetadata.has-permit-application.PermitApplication",
+          "linkTypeRid": "ri.JurisdictionMetadata.jurisdiction-governs-permit-application.PermitApplication",
           "objectTypeApiName": "PermitApplication",
           "status": "ACTIVE"
         }
@@ -1586,7 +1788,7 @@
         "aliases": [],
         "apiName": "JurisdictionMetadata",
         "datasources": [],
-        "description": "Reference data describing a municipal jurisdiction including its regulatory requirements and RPC endpoints.",
+        "description": "Registry entry for a municipal or county jurisdiction with regulatory authority.",
         "displayName": "Jurisdiction Metadata",
         "icon": {
           "color": "#2D72D2",
@@ -1596,6 +1798,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.JurisdictionMetadata.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JurisdictionMetadata.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1656,18 +1882,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.JurisdictionMetadata.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "jurisdictionCode": {
             "dataType": {
               "type": "string"
@@ -1692,24 +1906,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regulatoryTier": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RegulatoryTier",
-            "rid": "ri.JurisdictionMetadata.regulatoryTier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JurisdictionMetadata.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rpcEndpoint": {
+          "population": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Population",
+            "rid": "ri.JurisdictionMetadata.population",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.JurisdictionMetadata.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regulatoryAuthority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RpcEndpoint",
-            "rid": "ri.JurisdictionMetadata.rpcEndpoint",
+            "displayName": "RegulatoryAuthority",
+            "rid": "ri.JurisdictionMetadata.regulatoryAuthority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JurisdictionMetadata.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1750,7 +2000,7 @@
     "PermitApplication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1759,11 +2009,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "jurisdiction",
+          "apiName": "governingJurisdiction",
           "cardinality": "ONE",
-          "displayName": "jurisdiction",
+          "displayName": "governingJurisdiction",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JurisdictionMetadata.has-permit-application.PermitApplication",
+          "linkTypeRid": "ri.JurisdictionMetadata.jurisdiction-governs-permit-application.PermitApplication",
           "objectTypeApiName": "JurisdictionMetadata",
           "status": "ACTIVE"
         },
@@ -1771,24 +2021,42 @@
           "apiName": "inspectionSchedules",
           "cardinality": "MANY",
           "displayName": "inspectionSchedules",
-          "linkTypeRid": "ri.PermitApplication.has-inspection-schedule.InspectionSchedule",
+          "linkTypeRid": "ri.PermitApplication.permit-application-has-inspection-schedule.InspectionSchedule",
           "objectTypeApiName": "InspectionSchedule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "signOffRecords",
-          "cardinality": "MANY",
-          "displayName": "signOffRecords",
-          "linkTypeRid": "ri.PermitApplication.results-in-sign-off.FinalSignOffRecord",
-          "objectTypeApiName": "FinalSignOffRecord",
           "status": "ACTIVE"
         },
         {
           "apiName": "ledgerEntries",
           "cardinality": "MANY",
           "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.PermitApplication.recorded-in-ledger.PermitLedgerEntry",
+          "linkTypeRid": "ri.PermitApplication.permit-application-has-ledger-entries.PermitLedgerEntry",
           "objectTypeApiName": "PermitLedgerEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "finalSignOffRecords",
+          "cardinality": "MANY",
+          "displayName": "finalSignOffRecords",
+          "linkTypeRid": "ri.PermitApplication.permit-application-concludes-with-sign-off.FinalSignOffRecord",
+          "objectTypeApiName": "FinalSignOffRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gov-municipality-permitting-to-repository-anchor.PermitApplication",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gov-municipality-permitting-to-canonical-parent.PermitApplication",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1796,8 +2064,8 @@
         "aliases": [],
         "apiName": "PermitApplication",
         "datasources": [],
-        "description": "A submitted building permit application for a construction project within a municipal jurisdiction.",
-        "displayName": "Building Permit Application",
+        "description": "A building permit application submitted to a jurisdiction for a construction project.",
+        "displayName": "Permit Application",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1824,6 +2092,18 @@
             },
             "displayName": "BuildingType",
             "rid": "ri.PermitApplication.buildingType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PermitApplication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1914,6 +2194,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PermitApplication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PermitApplication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "siteLocation": {
             "dataType": {
               "type": "string"
@@ -1972,7 +2276,7 @@
     "PermitLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1981,11 +2285,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "permitApplication",
+          "apiName": "parentPermitApplication",
           "cardinality": "ONE",
-          "displayName": "permitApplication",
+          "displayName": "parentPermitApplication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PermitApplication.recorded-in-ledger.PermitLedgerEntry",
+          "linkTypeRid": "ri.PermitApplication.permit-application-has-ledger-entries.PermitLedgerEntry",
           "objectTypeApiName": "PermitApplication",
           "status": "ACTIVE"
         }
@@ -1994,7 +2298,7 @@
         "aliases": [],
         "apiName": "PermitLedgerEntry",
         "datasources": [],
-        "description": "An immutable ledger entry recording a state transition or event in the permitting lifecycle.",
+        "description": "An immutable append-only ledger entry recording a regulatory event or decision.",
         "displayName": "Permit Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -2004,12 +2308,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorNode": {
+          "actorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorNode",
-            "rid": "ri.PermitLedgerEntry.actorNode",
+            "displayName": "ActorId",
+            "rid": "ri.PermitLedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PermitLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2046,6 +2362,18 @@
             },
             "displayName": "EntityId",
             "rid": "ri.PermitLedgerEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entrySequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EntrySequence",
+            "rid": "ri.PermitLedgerEntry.entrySequence",
             "status": {
               "type": "active"
             },
@@ -2100,24 +2428,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerSequence": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "LedgerSequence",
-            "rid": "ri.PermitLedgerEntry.ledgerSequence",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PermitLedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.PermitLedgerEntry.payloadHash",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PermitLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2154,6 +2482,132 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "govMunicipalityPermittingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "govMunicipalityPermittingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gov-municipality-permitting-to-repository-anchor.PermitApplication",
+          "objectTypeApiName": "PermitApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "govMunicipalityPermittingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "govMunicipalityPermittingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gov-municipality-permitting-to-canonical-parent.PermitApplication",
+          "objectTypeApiName": "PermitApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
@@ -2164,44 +2618,40 @@
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

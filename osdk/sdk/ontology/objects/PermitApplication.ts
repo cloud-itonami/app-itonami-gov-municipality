@@ -3,8 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { JurisdictionMetadata } from './JurisdictionMetadata.js';
 import type { InspectionSchedule } from './InspectionSchedule.js';
-import type { FinalSignOffRecord } from './FinalSignOffRecord.js';
 import type { PermitLedgerEntry } from './PermitLedgerEntry.js';
+import type { FinalSignOffRecord } from './FinalSignOffRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,6 +24,7 @@ export namespace PermitApplication {
   export type PropertyKeys =
     | 'applicationId'
     | 'buildingType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -29,16 +32,20 @@ export namespace PermitApplication {
     | 'executionMode'
     | 'governanceStatus'
     | 'grossFloorArea'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'siteLocation'
     | 'submissionTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly finalSignOffRecords: FinalSignOffRecord.ObjectSet;
+    readonly governingJurisdiction: $SingleLinkAccessor<JurisdictionMetadata>;
     readonly inspectionSchedules: InspectionSchedule.ObjectSet;
-    readonly jurisdiction: $SingleLinkAccessor<JurisdictionMetadata>;
     readonly ledgerEntries: PermitLedgerEntry.ObjectSet;
-    readonly signOffRecords: FinalSignOffRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -54,6 +61,12 @@ export namespace PermitApplication {
      *   display name: 'BuildingType'
      */
     readonly buildingType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +109,18 @@ export namespace PermitApplication {
      *   display name: 'GrossFloorArea'
      */
     readonly grossFloorArea: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,8 +175,8 @@ export interface PermitApplication extends $ObjectTypeDefinition {
     strictProps: PermitApplication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PermitApplication';
-    description: 'A submitted building permit application for a construction project within a municipal jurisdiction.';
-    displayName: 'Building Permit Application';
+    description: 'A building permit application submitted to a jurisdiction for a construction project.';
+    displayName: 'Permit Application';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,16 +184,18 @@ export interface PermitApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      finalSignOffRecords: $ObjectMetadata.Link<FinalSignOffRecord, true>;
+      governingJurisdiction: $ObjectMetadata.Link<JurisdictionMetadata, false>;
       inspectionSchedules: $ObjectMetadata.Link<InspectionSchedule, true>;
-      jurisdiction: $ObjectMetadata.Link<JurisdictionMetadata, false>;
       ledgerEntries: $ObjectMetadata.Link<PermitLedgerEntry, true>;
-      signOffRecords: $ObjectMetadata.Link<FinalSignOffRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -186,6 +213,12 @@ export interface PermitApplication extends $ObjectTypeDefinition {
        *   display name: 'BuildingType'
        */
       buildingType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,6 +261,18 @@ export interface PermitApplication extends $ObjectTypeDefinition {
        *   display name: 'GrossFloorArea'
        */
       grossFloorArea: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

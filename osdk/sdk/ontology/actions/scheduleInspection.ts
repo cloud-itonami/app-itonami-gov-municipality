@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scheduleInspection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentPhase: {
-      displayName: 'CurrentPhase';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,22 +53,40 @@ export namespace scheduleInspection {
       nullable: true;
       type: 'string';
     };
-    isPhaseComplete: {
-      displayName: 'IsPhaseComplete';
+    notes: {
+      displayName: 'Notes';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    passed: {
+      displayName: 'Passed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    permitApplicationId: {
-      displayName: 'PermitApplicationId';
+    phaseName: {
+      displayName: 'PhaseName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     scheduledDate: {
       displayName: 'ScheduledDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     scheduleId: {
@@ -92,12 +110,12 @@ export namespace scheduleInspection {
   };
 
   /**
-   * Creates or updates an inspection schedule entry for a construction phase within an approved permit application.
+   * Creates an inspection schedule entry for a construction phase linked to an existing permit application.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currentPhase: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,11 +127,17 @@ export namespace scheduleInspection {
 
     readonly inspectorAssigned?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isPhaseComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly permitApplicationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly passed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly phaseName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly scheduleId: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace scheduleInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates an inspection schedule entry for a construction phase within an approved permit application.
+     * Creates an inspection schedule entry for a construction phase linked to an existing permit application.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scheduleInspection.Params,
@@ -140,22 +164,25 @@ export namespace scheduleInspection {
 }
 
 /**
- * Creates or updates an inspection schedule entry for a construction phase within an approved permit application.
+ * Creates an inspection schedule entry for a construction phase linked to an existing permit application.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentPhase
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [inspectorAssigned]
- * @param {ActionParam.PrimitiveType<"boolean">} [isPhaseComplete]
- * @param {ActionParam.PrimitiveType<"string">} permitApplicationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledDate]
+ * @param {ActionParam.PrimitiveType<"string">} [notes]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [passed]
+ * @param {ActionParam.PrimitiveType<"string">} phaseName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
  * @param {ActionParam.PrimitiveType<"string">} scheduleId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace scheduleInspection {
 export interface scheduleInspection extends ActionDefinition<scheduleInspection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scheduleInspection';
-    description: 'Creates or updates an inspection schedule entry for a construction phase within an approved permit application.';
+    description: 'Creates an inspection schedule entry for a construction phase linked to an existing permit application.';
     displayName: 'Schedule Inspection';
     modifiedEntities: {
       InspectionSchedule: {
