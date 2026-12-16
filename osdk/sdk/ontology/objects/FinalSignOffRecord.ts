@@ -17,31 +17,39 @@ import type {
 
 export namespace FinalSignOffRecord {
   export type PropertyKeys =
-    | 'authoritySignature'
+    | 'allPhasesVerified'
+    | 'canonicalTargetId'
     | 'certificateNumber'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWitnessSigned'
-    | 'permitApplicationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatoryName'
     | 'signOffId'
     | 'signOffTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly permitApplication: $SingleLinkAccessor<PermitApplication>;
+    readonly parentPermitApplication: $SingleLinkAccessor<PermitApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthoritySignature'
+     *   display name: 'AllPhasesVerified'
      */
-    readonly authoritySignature: $PropType['string'] | undefined;
+    readonly allPhasesVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +89,21 @@ export namespace FinalSignOffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsWitnessSigned'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWitnessSigned: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitApplicationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly permitApplicationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatoryName'
+     */
+    readonly signatoryName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface FinalSignOffRecord extends $ObjectTypeDefinition {
     strictProps: FinalSignOffRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FinalSignOffRecord';
-    description: 'The witness-signed municipal authority record certifying completion of all inspections and final permit approval.';
+    description: 'The witness-signed municipal authority record certifying project completion.';
     displayName: 'Final Sign-Off Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface FinalSignOffRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      permitApplication: $ObjectMetadata.Link<PermitApplication, false>;
+      parentPermitApplication: $ObjectMetadata.Link<PermitApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,15 @@ export interface FinalSignOffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuthoritySignature'
+       *   display name: 'AllPhasesVerified'
        */
-      authoritySignature: $PropertyDef<'string', 'nullable', 'single'>;
+      allPhasesVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +230,21 @@ export interface FinalSignOffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWitnessSigned'
+       *   display name: 'OntologyVerificationState'
        */
-      isWitnessSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitApplicationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      permitApplicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatoryName'
+       */
+      signatoryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

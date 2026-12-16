@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gov-municipality-v1",
   "ontologyApiName": "cloudItonamiAppItonamiGovMunicipality",
-  "ontologySha256": "8cdb61b575791ce9846f1ce817b88b565732f3da27a28a5291d48a6ababeb0f9",
-  "ontologyMetadataSha256": "acdb50f7af8564a650cb922ce3bc2f0504fd4da856d56f401b3e46ad92a62dee",
-  "sdkTreeSha256": "5587b2a99ec58bf0fc91d333048c6deb2c839af1a185429104105d2ed0fc44c2",
-  "fileCount": 19,
+  "ontologySha256": "ede37f578d07cb435b4c05b1ce6b4b07d1077e2fccb5e62f77af7ab12239c310",
+  "ontologyMetadataSha256": "4da65d55290292fde7e43ff62c98324ea205d3de90717e87959c7b6a298db5e3",
+  "sdkTreeSha256": "340c5d29a7a7f418abf26c6fc614cfdb0b7d63eb13f290bb3aee12e7addb78c1",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "b38aae53466ed6414e61171efe6fdf8267cec3a1f6f68ea9ab808f982928fab8"
+      "sha256": "b2edc3c642688c07c67f6d91563ba9d817cb26e0b1214593a3417ac5de98327b"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/appendLedgerEntry.ts",
-      "sha256": "fbf30434203da5f52bb13b6ff9292912ff998fe076eeb8bd33397a74533c99e9"
+      "sha256": "746575401a2cbc3f9859152c326b79b6d2672068f0f588d58d64557b6d140285"
     },
     {
       "path": "sdk/ontology/actions/executeFinalSignOff.ts",
-      "sha256": "c8ba13a182322f54a6327d95c5fbef256facf60e4ff248fe2c00481078675820"
+      "sha256": "9b3f7ad5febeb7ce3776bf374926185f1f2b7d0570519c20b770ccfb63132e94"
     },
     {
       "path": "sdk/ontology/actions/registerJurisdiction.ts",
-      "sha256": "c275dc156045a163c45b23357280cebdcd95cea675ceb7f9650f49b56107339d"
+      "sha256": "d3ac0cab2f447be6efffcc5d841eff34de2ceace4fdeef29e35d5f3bacd9a00a"
     },
     {
       "path": "sdk/ontology/actions/scheduleInspection.ts",
-      "sha256": "cfe8d59a4776d94db8f09416186096a367e680cef742e28d5e9b66b40cd60c3d"
+      "sha256": "2ec4b5724c91e273cc6d82107cac86b763aebaa3d0c69be6f2545424c6289e11"
     },
     {
       "path": "sdk/ontology/actions/submitPermitApplication.ts",
-      "sha256": "b0be970fdf77e20d4e11c9e8d4d1ad66d74451111a045776f7d890f9789f0bae"
+      "sha256": "4e5d1146fcc9372488bbdadfd18a66224c28eed49c199e5a301d58b6828c492a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "8d1fd84d895f8d27835eefb499ef89a5acae6c5b779a1d02b6be83c2635541f3"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "eb223fffb7afffabaf3222fa632e70d2a36430a736be2fcfafecd0faacb6bc7a"
+      "sha256": "74dc35071d3fae9954c492aae8684a92d7449b5344384b526162365f2c989132"
     },
     {
       "path": "sdk/ontology/objects/ConstructionPhase.ts",
-      "sha256": "7543ead8d8b42583df9b0330d79801661196793dd8193897d16eeebc59da20df"
+      "sha256": "e087ee69d46c1f27b179c9c875ef7d5782173f52ffb6b61d82c03d7693391af9"
     },
     {
       "path": "sdk/ontology/objects/FinalSignOffRecord.ts",
-      "sha256": "c79123c0ba2ab81860ec4ed3de4056cf2e4d25f58aa6e809ce6d388c0c601517"
+      "sha256": "ce9ec51a5e639f627e6b78283ef55d3bd93628af03d625dc6b5aa356599914e5"
     },
     {
       "path": "sdk/ontology/objects/InspectionSchedule.ts",
-      "sha256": "3d5c692b228f2d132af02e0476a0b667c49522efc62bf3a920a4732ba5319564"
+      "sha256": "3be1bc320107c3ab01bda1c6caf6ec46ff811e491adce474f3a4463b91acbeac"
     },
     {
       "path": "sdk/ontology/objects/JurisdictionMetadata.ts",
-      "sha256": "5ed4a7d6253f5c536ed4607e45fd915ebfdc1eb755b6f396583ec3c22ebf5697"
+      "sha256": "4a32b96ec341e3b86ee1cb3d2e9b3fca6537e40fced4a84ef3727b42db27324e"
     },
     {
       "path": "sdk/ontology/objects/PermitApplication.ts",
-      "sha256": "033b21edc04dc1a0b168af0be7ac9fa79276561912b7831b9e90744ec3872f95"
+      "sha256": "0030a54249ab00378567faba670de7eb962407d2bbd6a720c7c7933c5a5b3883"
     },
     {
       "path": "sdk/ontology/objects/PermitLedgerEntry.ts",
-      "sha256": "3cd122ef852cba516ef0d1e8dc803c9187b6b57a95ba6085422725ac28997062"
+      "sha256": "16b0e3338ad1e146940e5a2a4012f43fb9524b82836dca65de344ff6d9ad2568"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ee02461c5ffd6984e59cbd9c5fd1eb14570c31e140592d370819b0fcb096ca7e"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c38e4586d77ca52dff94019decda5897ccbc39cfb71ffc1145a7b0c14d6d7dbe"
     },
     {
       "path": "sdk/ontology/queries.ts",

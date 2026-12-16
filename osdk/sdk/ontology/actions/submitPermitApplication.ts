@@ -23,6 +23,12 @@ export namespace submitPermitApplication {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -65,6 +71,18 @@ export namespace submitPermitApplication {
       nullable: true;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     siteLocation: {
       displayName: 'SiteLocation';
       multiplicity: false;
@@ -92,12 +110,14 @@ export namespace submitPermitApplication {
   };
 
   /**
-   * Creates a new permit application record and submits it to the jurisdiction building department via RPC.
+   * Creates a new building permit application record and submits it to the governing jurisdiction's building department.
    */
   export interface Params {
     readonly applicationId: ActionParam.PrimitiveType<'string'>;
 
     readonly buildingType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,6 +133,10 @@ export namespace submitPermitApplication {
 
     readonly grossFloorArea?: ActionParam.PrimitiveType<'double'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly siteLocation: ActionParam.PrimitiveType<'string'>;
 
     readonly submissionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -125,7 +149,7 @@ export namespace submitPermitApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new permit application record and submits it to the jurisdiction building department via RPC.
+     * Creates a new building permit application record and submits it to the governing jurisdiction's building department.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitPermitApplication.Params,
@@ -140,7 +164,7 @@ export namespace submitPermitApplication {
 }
 
 /**
- * Creates a new permit application record and submits it to the jurisdiction building department via RPC.
+ * Creates a new building permit application record and submits it to the governing jurisdiction's building department.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,6 +172,7 @@ export namespace submitPermitApplication {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} applicationId
  * @param {ActionParam.PrimitiveType<"string">} buildingType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -155,6 +180,8 @@ export namespace submitPermitApplication {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} [grossFloorArea]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} siteLocation
  * @param {ActionParam.PrimitiveType<"timestamp">} [submissionTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace submitPermitApplication {
 export interface submitPermitApplication extends ActionDefinition<submitPermitApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitPermitApplication';
-    description: 'Creates a new permit application record and submits it to the jurisdiction building department via RPC.';
+    description: "Creates a new building permit application record and submits it to the governing jurisdiction's building department.";
     displayName: 'Submit Permit Application';
     modifiedEntities: {
       PermitApplication: {

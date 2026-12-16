@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeFinalSignOff {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authoritySignature: {
-      displayName: 'AuthoritySignature';
+    allPhasesVerified: {
+      displayName: 'AllPhasesVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     certificateNumber: {
@@ -53,14 +59,20 @@ export namespace executeFinalSignOff {
       nullable: false;
       type: 'string';
     };
-    isWitnessSigned: {
-      displayName: 'IsWitnessSigned';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    permitApplicationId: {
-      displayName: 'PermitApplicationId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatoryName: {
+      displayName: 'SignatoryName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,7 +86,7 @@ export namespace executeFinalSignOff {
     signOffTimestamp: {
       displayName: 'SignOffTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -92,10 +104,12 @@ export namespace executeFinalSignOff {
   };
 
   /**
-   * Records the witness-signed municipal authority approval and issues the certificate of completion.
+   * Executes the witness-signed final sign-off certifying project completion after all inspections pass.
    */
   export interface Params {
-    readonly authoritySignature: ActionParam.PrimitiveType<'string'>;
+    readonly allPhasesVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly certificateNumber?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -109,13 +123,15 @@ export namespace executeFinalSignOff {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWitnessSigned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly permitApplicationId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signatoryName: ActionParam.PrimitiveType<'string'>;
 
     readonly signOffId: ActionParam.PrimitiveType<'string'>;
 
-    readonly signOffTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly signOffTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace executeFinalSignOff {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the witness-signed municipal authority approval and issues the certificate of completion.
+     * Executes the witness-signed final sign-off certifying project completion after all inspections pass.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeFinalSignOff.Params,
@@ -140,30 +156,32 @@ export namespace executeFinalSignOff {
 }
 
 /**
- * Records the witness-signed municipal authority approval and issues the certificate of completion.
+ * Executes the witness-signed final sign-off certifying project completion after all inspections pass.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} authoritySignature
+ * @param {ActionParam.PrimitiveType<"boolean">} [allPhasesVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [certificateNumber]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWitnessSigned]
- * @param {ActionParam.PrimitiveType<"string">} permitApplicationId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signatoryName
  * @param {ActionParam.PrimitiveType<"string">} signOffId
- * @param {ActionParam.PrimitiveType<"timestamp">} [signOffTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} signOffTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeFinalSignOff extends ActionDefinition<executeFinalSignOff.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeFinalSignOff';
-    description: 'Records the witness-signed municipal authority approval and issues the certificate of completion.';
+    description: 'Executes the witness-signed final sign-off certifying project completion after all inspections pass.';
     displayName: 'Execute Final Sign-Off';
     modifiedEntities: {
       FinalSignOffRecord: {

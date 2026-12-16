@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-gov-municipality")
   (:iri-base "https://itonami.cloud/ns/gov-municipality-permitting#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :gov-municipality-permitting/PermitApplication
     (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :gov-municipality-permitting/entityId)
     (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/applicationId :gov-municipality-permitting/siteLocation :gov-municipality-permitting/buildingType :gov-municipality-permitting/estimatedCost :gov-municipality-permitting/grossFloorArea :gov-municipality-permitting/submissionTimestamp])
-    (:invariant "A PermitApplication must have at least one PermitLedgerEntry before reaching approved status, and the ledger sequence must be monotonically")
-    (:meaning "Enforces that a PermitApplication transitions through valid states (draft → submitted → under_review → approved/rejected) and cannot skip st"))
-
-  (class :gov-municipality-permitting/InspectionSchedule
-    (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
-    (:primary-key :gov-municipality-permitting/entityId)
-    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/scheduleId :gov-municipality-permitting/permitApplicationId :gov-municipality-permitting/currentPhase :gov-municipality-permitting/scheduledDate :gov-municipality-permitting/inspectorAssigned :gov-municipality-permitting/isPhaseComplete])
-    (:invariant "A FinalSignOffRecord cannot be created unless every associated ConstructionPhase has completedInspections equal to requiredInspections.")
-    (:meaning "Guarantees that all construction phases are fully inspected before final sign-off can be executed."))
-
-  (class :gov-municipality-permitting/FinalSignOffRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
-    (:primary-key :gov-municipality-permitting/entityId)
-    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/signOffId :gov-municipality-permitting/permitApplicationId :gov-municipality-permitting/authoritySignature :gov-municipality-permitting/signOffTimestamp :gov-municipality-permitting/isWitnessSigned :gov-municipality-permitting/certificateNumber])
-    (:invariant "Any PermitApplication or InspectionSchedule referencing a JurisdictionMetadata must have isActive set to true at the time of submission.")
-    (:meaning "Validates that a jurisdiction is active and reachable before routing permit or inspection RPC calls."))
+    (:invariant "A PermitApplication must transition through exactly one terminal state (approved, denied, or withdrawn) and cannot be modified after termina")
+    (:meaning "governs the state machine transitions of a permit application from submission through approval or denial"))
 
   (class :gov-municipality-permitting/JurisdictionMetadata
     (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :gov-municipality-permitting/entityId)
-    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/jurisdictionCode :gov-municipality-permitting/jurisdictionName :gov-municipality-permitting/rpcEndpoint :gov-municipality-permitting/regulatoryTier :gov-municipality-permitting/isActive])
-    (:invariant "A PermitLedgerEntry with a non-null eventTimestamp is considered sealed; any subsequent mutation attempt must be rejected.")
-    (:meaning "Ensures that once a PermitLedgerEntry is recorded, it cannot be modified or deleted."))
+    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/jurisdictionCode :gov-municipality-permitting/jurisdictionName :gov-municipality-permitting/population :gov-municipality-permitting/regulatoryAuthority :gov-municipality-permitting/registrationTimestamp :gov-municipality-permitting/active])
+    (:invariant "Each ConstructionPhase must have a verified InspectionSchedule before the next phaseOrder can be initiated; no phase may be skipped.")
+    (:meaning "enforces ordered progression of construction phases and their associated inspections"))
+
+  (class :gov-municipality-permitting/InspectionSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gov-municipality-permitting/entityId)
+    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/scheduleId :gov-municipality-permitting/phaseName :gov-municipality-permitting/scheduledDate :gov-municipality-permitting/inspectorAssigned :gov-municipality-permitting/passed :gov-municipality-permitting/notes])
+    (:invariant "Ledger entries are append-only; entrySequence must be strictly monotonically increasing and no existing entry may be modified or removed.")
+    (:meaning "ensures the PermitLedgerEntry append-only audit trail cannot be altered or deleted"))
 
   (class :gov-municipality-permitting/ConstructionPhase
     (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :gov-municipality-permitting/entityId)
-    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/phaseCode :gov-municipality-permitting/phaseOrder :gov-municipality-permitting/requiredInspections :gov-municipality-permitting/completedInspections :gov-municipality-permitting/phaseDescription])
-    (:invariant "The authoritySignature field must be a non-empty string, and isWitnessSigned must be true before the signOffTimestamp is recorded.")
-    (:meaning "Verifies that the authority signature on a FinalSignOffRecord is cryptographically valid and attributable to the designated municipal witnes"))
+    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/phaseOrder :gov-municipality-permitting/phaseLabel :gov-municipality-permitting/completionDate :gov-municipality-permitting/verified])
+    (:invariant "A FinalSignOffRecord can only be created when allPhasesVerified is true and the signatoryName matches an active jurisdiction's regulatoryAut")
+    (:meaning "validates that only authorized municipal authorities can execute final sign-off"))
 
   (class :gov-municipality-permitting/PermitLedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:gov-municipality-permitting/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :gov-municipality-permitting/entityId)
-    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/ledgerSequence :gov-municipality-permitting/eventType :gov-municipality-permitting/eventTimestamp :gov-municipality-permitting/actorNode :gov-municipality-permitting/payloadHash])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable ledger entry recording a state transition or event in the permitting lifecycle."))
+    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/entrySequence :gov-municipality-permitting/eventType :gov-municipality-permitting/eventTimestamp :gov-municipality-permitting/actorId])
+    (:invariant "A PermitApplication's governingJurisdiction must reference a JurisdictionMetadata record where active is true at the time of submission.")
+    (:meaning "ensures permit applications are only submitted to active, registered jurisdictions"))
 
-  (relation :gov-municipality-permitting/hasPermitApplication
+  (class :gov-municipality-permitting/FinalSignOffRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gov-municipality-permitting/entityId)
+    (:required [:gov-municipality-permitting/entityId :gov-municipality-permitting/signOffId :gov-municipality-permitting/signatoryName :gov-municipality-permitting/signOffTimestamp :gov-municipality-permitting/certificateNumber :gov-municipality-permitting/allPhasesVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The witness-signed municipal authority record certifying project completion."))
+
+  (relation :gov-municipality-permitting/jurisdictionGovernsPermitApplication
     (:from :gov-municipality-permitting/JurisdictionMetadata)
     (:to :gov-municipality-permitting/PermitApplication)
     (:foreign-key :gov-municipality-permitting/entityId))
 
-  (relation :gov-municipality-permitting/hasInspectionSchedule
+  (relation :gov-municipality-permitting/permitApplicationHasInspectionSchedule
     (:from :gov-municipality-permitting/PermitApplication)
     (:to :gov-municipality-permitting/InspectionSchedule)
     (:foreign-key :gov-municipality-permitting/entityId))
 
-  (relation :gov-municipality-permitting/coversConstructionPhase
+  (relation :gov-municipality-permitting/inspectionScheduleCoversConstructionPhase
     (:from :gov-municipality-permitting/InspectionSchedule)
     (:to :gov-municipality-permitting/ConstructionPhase)
     (:foreign-key :gov-municipality-permitting/entityId))
 
-  (relation :gov-municipality-permitting/resultsInSignOff
-    (:from :gov-municipality-permitting/PermitApplication)
-    (:to :gov-municipality-permitting/FinalSignOffRecord)
-    (:foreign-key :gov-municipality-permitting/entityId))
-
-  (relation :gov-municipality-permitting/recordedInLedger
+  (relation :gov-municipality-permitting/permitApplicationHasLedgerEntries
     (:from :gov-municipality-permitting/PermitApplication)
     (:to :gov-municipality-permitting/PermitLedgerEntry)
     (:foreign-key :gov-municipality-permitting/entityId))
 
-  (action :gov-municipality-permitting/submit-permit-application
-    (:target :gov-municipality-permitting/PermitApplication)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new permit application record and submits it to the jurisdiction building department via RPC."))
+  (relation :gov-municipality-permitting/permitApplicationConcludesWithSignOff
+    (:from :gov-municipality-permitting/PermitApplication)
+    (:to :gov-municipality-permitting/FinalSignOffRecord)
+    (:foreign-key :gov-municipality-permitting/entityId))
 
-  (action :gov-municipality-permitting/schedule-inspection
-    (:target :gov-municipality-permitting/InspectionSchedule)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates or updates an inspection schedule entry for a construction phase within an approved permit application."))
+  (cross-relation :gov-municipality-permitting/govMunicipalityPermittingToRepositoryAnchor
+    (:from :gov-municipality-permitting/PermitApplication)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :gov-municipality-permitting/repositoryAnchorId))
 
-  (action :gov-municipality-permitting/execute-final-sign-off
-    (:target :gov-municipality-permitting/FinalSignOffRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records the witness-signed municipal authority approval and issues the certificate of completion."))
+  (cross-relation :gov-municipality-permitting/govMunicipalityPermittingToCanonicalParent
+    (:from :gov-municipality-permitting/PermitApplication)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :gov-municipality-permitting/canonicalTargetId))
 
   (action :gov-municipality-permitting/register-jurisdiction
     (:target :gov-municipality-permitting/JurisdictionMetadata)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new municipal jurisdiction with its RPC endpoint and regulatory tier for permit processing."))
+    (:meaning "Registers a new municipal or county jurisdiction into the permitting ontology with regulatory authority metadata."))
+
+  (action :gov-municipality-permitting/submit-permit-application
+    (:target :gov-municipality-permitting/PermitApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new building permit application record and submits it to the governing jurisdiction's building department."))
+
+  (action :gov-municipality-permitting/schedule-inspection
+    (:target :gov-municipality-permitting/InspectionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an inspection schedule entry for a construction phase linked to an existing permit application."))
 
   (action :gov-municipality-permitting/append-ledger-entry
     (:target :gov-municipality-permitting/PermitLedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends an immutable event entry to the permit ledger for audit trail and state machine verification."))
+    (:meaning "Appends an immutable regulatory event entry to the permit ledger for audit trail purposes."))
+
+  (action :gov-municipality-permitting/execute-final-sign-off
+    (:target :gov-municipality-permitting/FinalSignOffRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the witness-signed final sign-off certifying project completion after all inspections pass."))
 
 )
